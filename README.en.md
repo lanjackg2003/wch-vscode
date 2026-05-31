@@ -45,7 +45,19 @@ Before using this extension, you only need:
 - Windows;
 - MounRiver Studio 2 installed.
 
-After installing the extension, search for `wchVscode.mounRiverStudioPath` in VS Code settings and fill in the MRS2 installation directory:
+### Install in Cursor
+
+This extension works well in [Cursor](https://cursor.com/) and does not require Microsoft's C/C++ extension. Download a `.vsix` from [Releases](https://github.com/xiaowine/wch-vscode/releases) or build one yourself, then:
+
+1. Press `Ctrl+Shift+P` (`Cmd+Shift+P` on macOS).
+2. Type and select **Extensions: Install from VSIX…**.
+3. Choose the `wch-vscode-<version>.vsix` file.
+
+See [docs/PACKAGING.md](docs/PACKAGING.md) for full packaging and installation details.
+
+### Configure MounRiver Studio Path
+
+After installing the extension, search for `wchVscode.mounRiverStudioPath` in VS Code / Cursor settings and fill in the MRS2 installation directory:
 
 ```json
 {
@@ -154,6 +166,12 @@ Usually `wchVscode.mounRiverStudioPath` is incorrect. Make sure it points to the
 ### Will it modify my MRS2 project?
 
 The extension reads MRS2 project configuration and may generate VS Code configuration files such as `.vscode/c_cpp_properties.json`. It does not convert the project into another format.
+
+### Does it work in Cursor? Do I need the C/C++ extension?
+
+Yes. This extension does **not** require Microsoft's [C/C++](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) extension. Cursor generally cannot use that extension, so a hard dependency would prevent activation entirely.
+
+Install the `.vsix` in Cursor via **Extensions: Install from VSIX…** (steps in [Install in Cursor](#install-in-cursor) and [docs/PACKAGING.md](docs/PACKAGING.md)). WCH build, download, debug, and sidebar features then work as usual. For C IntelliSense, install a Cursor-compatible extension such as **clangd** and configure `compile_commands.json` or `.clangd` per its docs. The `c_cpp_properties.json` file this extension may generate is mainly for the official VS Code C/C++ extension, not clangd.
 
 ## Development
 

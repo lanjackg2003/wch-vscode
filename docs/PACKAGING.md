@@ -71,22 +71,44 @@ wch-vscode-<version>.vsix
 
 ## 本地安装 .vsix
 
-### 图形界面
+### 在 Cursor 中安装（推荐）
 
-1. 打开 VS Code。
-2. 打开扩展视图（`Ctrl+Shift+X` / `Cmd+Shift+X`）。
-3. 扩展视图右上角 **⋯** → **从 VSIX 安装…**（Install from VSIX…）。
-4. 选择根目录下的 `wch-vscode-<version>.vsix`。
+本扩展未上架 Cursor 扩展市场，请使用打包得到的 `.vsix` 侧载安装。Cursor **无法**使用 Microsoft 的 C/C++ 扩展，但安装本扩展后，WCH 工程的编译、下载、调试等功能可正常使用。
 
-### 命令行
+1. 打开 **Cursor**。
+2. 按 `Ctrl+Shift+P`（macOS 为 `Cmd+Shift+P`）打开命令面板。
+3. 输入并选择：**Extensions: Install from VSIX…**（中文界面可能显示为 **从 VSIX 安装…**）。
+4. 在文件选择对话框中选中 `wch-vscode-<version>.vsix`（通常在仓库根目录，例如 `wch-vscode-0.0.4.vsix`）。
+5. 按提示完成安装，必要时 **重新加载窗口**（命令面板：**Developer: Reload Window**）。
+6. 打开包含 MRS2 工程的工作区，在设置中配置 `wchVscode.mounRiverStudioPath`（指向 MounRiver Studio 2 安装目录）。
 
-将 `<path-to-vsix>` 替换为实际路径：
+升级版本时，可先卸载旧版扩展，再重复上述步骤安装新的 `.vsix`；或在 `package.json` 中提高 `version` 后重新 `pnpm run package`，避免与已安装版本冲突。
+
+### 在 VS Code 中安装
+
+**命令面板（与 Cursor 相同）：**
+
+1. 按 `Ctrl+Shift+P`（macOS 为 `Cmd+Shift+P`）。
+2. 选择 **Extensions: Install from VSIX…** / **从 VSIX 安装…**。
+3. 选择 `wch-vscode-<version>.vsix`。
+
+**扩展视图：**
+
+1. 打开扩展视图（`Ctrl+Shift+X` / `Cmd+Shift+X`）。
+2. 扩展视图右上角 **⋯** → **从 VSIX 安装…**（Install from VSIX…）。
+3. 选择 `.vsix` 文件。
+
+### 命令行安装（可选）
+
+将 `<path-to-vsix>` 替换为实际路径。
+
+VS Code：
 
 ```sh
 code --install-extension <path-to-vsix>
 ```
 
-若使用 Cursor，一般为：
+Cursor：
 
 ```sh
 cursor --install-extension <path-to-vsix>
@@ -149,9 +171,9 @@ pnpm run compile
 
 `pnpm dlx @vscode/vsce` 会拉取临时包。若需频繁打包，可在本机全局或项目 devDependency 安装 `@vscode/vsce`，并把 `package` 脚本改为直接调用 `vsce`（需自行维护，当前仓库以 `dlx` 为准）。
 
-### 安装后提示依赖 C/C++ 扩展
+### C/C++ 扩展与代码提示
 
-本扩展在 `package.json` 中声明了 `extensionDependencies`: `ms-vscode.cpptools`。安装 `.vsix` 后，若未安装 C/C++ 扩展，VS Code 会提示安装该依赖。
+本扩展**不强制**安装 [C/C++](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools)（`ms-vscode.cpptools`）。激活时会尝试生成 `.vscode/c_cpp_properties.json`；若已安装 C/C++ 扩展，该文件用于 IntelliSense。未安装时，编译、下载、调试等 WCH 功能仍可正常使用。
 
 ## 相关脚本一览
 

@@ -28,9 +28,6 @@
   "extensionKind": [
     "workspace"
   ],
-  "extensionDependencies": [
-    "ms-vscode.cpptools"
-  ],
   "engines": {
     "vscode": "^1.105.0"
   },

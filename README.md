@@ -45,7 +45,19 @@ MRS2 本身确实是基于 Eclipse/Theia/VS Code 相关技术栈做出来的集�
 - Windows；
 - 已安装 MounRiver Studio 2；
 
-安装插件后，在 VS Code 设置中搜索 `wchVscode.mounRiverStudioPath`，填写 MRS2 的安装目录：
+### 在 Cursor 中安装
+
+本扩展适合在 [Cursor](https://cursor.com/) 中使用（不依赖 Microsoft C/C++ 扩展）。从 [Releases](https://github.com/xiaowine/wch-vscode/releases) 下载或自行打包 `.vsix` 后：
+
+1. 按 `Ctrl+Shift+P`（macOS 为 `Cmd+Shift+P`）。
+2. 输入并选择：**Extensions: Install from VSIX…**（**从 VSIX 安装…**）。
+3. 选择 `wch-vscode-<version>.vsix` 文件。
+
+更完整的打包与安装说明见 [docs/PACKAGING.md](docs/PACKAGING.md)。
+
+### 配置 MounRiver Studio 路径
+
+安装插件后，在 VS Code / Cursor 设置中搜索 `wchVscode.mounRiverStudioPath`，填写 MRS2 的安装目录：
 
 ```json
 {
@@ -154,6 +166,12 @@ await vscode.commands.executeCommand<boolean>("wchVscode.buildDownloadProject");
 ### 会修改我的 MRS2 工程吗？
 
 插件会读取 MRS2 工程配置，并在需要时生成 VS Code 使用的配置文件，例如 `.vscode/c_cpp_properties.json`。它不会把工程改造成另一套格式。
+
+### 在 Cursor 里能用吗？需要安装 C/C++ 扩展吗？
+
+可以。本扩展**不依赖** Microsoft 的 [C/C++](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) 扩展；Cursor 通常无法使用该插件，因此不应配置 `extensionDependencies`，否则扩展会无法激活。
+
+在 Cursor 中通过 **Extensions: Install from VSIX…** 安装 `.vsix` 后（步骤见上文 [在 Cursor 中安装](#在-cursor-中安装) 与 [docs/PACKAGING.md](docs/PACKAGING.md)），编译、下载、调试、侧边栏等 WCH 功能可正常使用。若需要 C 语言代码补全/跳转，可另行安装 **clangd** 等 Cursor 支持的扩展，并按其文档配置 `compile_commands.json` 或 `.clangd`（本扩展生成的 `c_cpp_properties.json` 主要供 VS Code 官方的 C/C++ 扩展读取，对 clangd 无直接作用）。
 
 ## 开发
 
