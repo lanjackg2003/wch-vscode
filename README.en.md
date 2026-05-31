@@ -166,10 +166,9 @@ pnpm run lint
 pnpm test
 ```
 
-Package:
+See [docs/PACKAGING.md](docs/PACKAGING.md) for full instructions on building a `.vsix`. Quick command:
 
 ```sh
-pnpm run vscode:prepublish
 pnpm run package
 ```
 

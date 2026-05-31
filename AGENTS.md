@@ -16,6 +16,7 @@ Use pnpm for package management; the lockfile is `pnpm-lock.yaml`.
 - `pnpm run lint`: run ESLint on `src`.
 - `pnpm test`: compile, lint, then run VS Code extension tests via `vscode-test`.
 - `pnpm run vscode:prepublish`: compile before packaging/publishing.
+- `pnpm run package`: build a `.vsix` via `@vscode/vsce` (see `docs/PACKAGING.md`).
 
 ## Coding Style & Naming Conventions
 

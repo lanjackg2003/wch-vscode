@@ -166,10 +166,9 @@ pnpm run lint
 pnpm test
 ```
 
-打包：
+打包扩展为 `.vsix` 的完整说明见 [docs/PACKAGING.md](docs/PACKAGING.md)。快速命令：
 
 ```sh
-pnpm run vscode:prepublish
 pnpm run package
 ```
 
